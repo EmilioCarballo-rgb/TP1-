@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
+//import java.util.Scanner;
 
 public class Carrera { 
     private String nombre;
@@ -62,5 +62,8 @@ public Carrera (String nombre, int codigoCarrera){
         return null;
         
     }
+    public String toString(){
+        return "Carrera: " + nombre + ", Codigo de Carrera: " + codigoCarrera + ", Estudiantes: " + estudiantes;
+    }   
 
 }
