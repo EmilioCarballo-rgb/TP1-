@@ -32,9 +32,11 @@ public class Estudiante extends Persona implements MiembroUniversidad{
         this.promedio=promedio;
     }
 
+
     public List<Materia> getMaterias (){
         return this.materias;
     }
+
 
     public void calcularPromedio(){
         float notas=0;
@@ -76,5 +78,18 @@ public class Estudiante extends Persona implements MiembroUniversidad{
         return "Rol:" + obtenerRol() + ", Nombre: " + getNombre() + " " + getApellido() + ", Edad: " + getEdad() + ", Documento: " + getDocumento() + ", Carrera: " + getCarrera() + ", Promedio: " + getPromedio();
     }
 
-    
+    public static double calcularPromedioRecursivo(Materia[] materias, int indice){
+        if (indice == materias.length) {
+            return 0;
+        }
+        return materias[indice].getCalificacion() + calcularPromedioRecursivo(materias, indice + 1);
+    }
+
+    public double calcularPromedioIterativo(Materia[] materias){
+        double suma = 0;
+        for (int i = 0; i < materias.length; i++) {
+            suma += materias[i].getCalificacion();
+        }
+        return suma / materias.length;
+    }
 }

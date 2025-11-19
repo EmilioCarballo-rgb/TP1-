@@ -6,8 +6,14 @@ public class Profesor extends Persona implements MiembroUniversidad{
     private int añosExperencia;
     private List <String> materiasAsignadas;
 
+    public Profesor(){
+        this.materiasAsignadas = new ArrayList<>();
+    }
+
     public Profesor(String especialidad, int añosExperencia, String nombre, String apellido, int edad, String documento){
         super(nombre, apellido, edad, documento);
+        this.especialidad = especialidad;
+        this.añosExperencia = añosExperencia;
         this.materiasAsignadas = new ArrayList<>();
     }
 
@@ -50,7 +56,7 @@ public class Profesor extends Persona implements MiembroUniversidad{
     @Override
     public String obtenerInformacionCompleta(){
         String materiasAsignadas = String.join(", ", this.materiasAsignadas);
-        
+
         return "Rol: " + obtenerRol() + ", Nombre: " + getNombre() + " " + getApellido() + ", Edad: " + getEdad() + ", Documento: " + getDocumento() + ", Especialidad: " + getEspecialidad() + ", Años de Experiencia: " + getAñosExperiencia() + ", Materias Asignadas: " + materiasAsignadas;
     }
 }

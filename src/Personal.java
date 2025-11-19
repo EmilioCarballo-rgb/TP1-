@@ -11,6 +11,10 @@ public Personal(String nombre, String apellido, int edad, String documento, Stri
     this.fechaIngreso = fechaIngreso;
 }
 
+public Personal(){
+    
+}
+
 public String getDepartamento(){
     return departamento;
 }

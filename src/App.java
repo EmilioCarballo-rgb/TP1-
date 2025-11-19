@@ -9,7 +9,7 @@ public class App {
         Estudiante estudianteCuatro;
         Estudiante estudianteCinco;
         Estudiante estudianteSeis;
-        Estudiante[] listaEstudiantes = new Estudiante[6];
+        //Estudiante[] listaEstudiantes = new Estudiante[6];
 
         estudianteUno = new Estudiante();
         estudianteDos = new Estudiante();
@@ -23,30 +23,33 @@ public class App {
         estudianteCuatro.setEdad(24);
         estudianteCuatro.setCarrera("Programacion");
         estudianteCuatro.setPromedio(8.5F);
+        estudianteCuatro.setDocumento("43580690");
 
         estudianteCinco.setNombre("Bruno");
-        estudianteCinco.setApellido("Alba");
+        estudianteCinco.setApellido("Alva");
         estudianteCinco.setEdad(20);
         estudianteCinco.setCarrera("Programacion");
         estudianteCinco.setPromedio(8.5F);
+        estudianteCinco.setDocumento("46576432");
 
         estudianteSeis.setNombre("Lauti");
         estudianteSeis.setApellido("Kesler");
         estudianteSeis.setEdad(22);
         estudianteSeis.setCarrera("Programacion");
         estudianteSeis.setPromedio(8.5F);
+        estudianteSeis.setDocumento("45782983");
 
         /*estudianteUno = new Estudiante("Franco", "Sibona", 24, "Programacion", 9.98F);
         estudianteDos = new Estudiante("Emilio", "Carballo", 24, "Programacion", 10);
         estudianteTres = new Estudiante("Pablin", "Sanabria", 30, "Ing Sistemas", 8.60F);*/
 
-        listaEstudiantes = new Estudiante[6];
+        /*listaEstudiantes = new Estudiante[6];
         listaEstudiantes[0] = estudianteUno;
         listaEstudiantes[1] = estudianteDos;
         listaEstudiantes[2] = estudianteTres;
         listaEstudiantes[3] = estudianteCuatro;
         listaEstudiantes[4] = estudianteCinco;
-        listaEstudiantes[5] = estudianteSeis;
+        listaEstudiantes[5] = estudianteSeis;*/
 
         Materia materiaUno;
         Materia materiaDos;
@@ -105,7 +108,72 @@ public class App {
         carreraTres.setNombre("Diseño y comunicacion");
         carreraTres.setCodigoCarrera(4);
 
-        for (int i = 0; i < 6; i++) {
+        Profesor profesorUno;
+        Profesor profesorDos;
+
+        profesorUno = new Profesor();
+        profesorDos = new Profesor();
+
+        profesorUno.setNombre("Walter");
+        profesorUno.setApellido("Dominguez");
+        profesorUno.setEdad(36);
+        profesorUno.setEspecialidad("Programación");
+        profesorUno.setAñosExperiencia(15);
+        profesorUno.setDocumento("34567123");
+
+        profesorDos.setNombre("Rodrigo");
+        profesorDos.setApellido("Silva");
+        profesorDos.setEdad(32);
+        profesorDos.setEspecialidad("Programación");
+        profesorDos.setAñosExperiencia(10);
+        profesorDos.setDocumento("36784522");
+
+
+        Personal personalUno;
+        Personal personalDos;
+
+        personalUno = new Personal();
+        personalDos = new Personal();
+
+        personalUno.setNombre("Ana");
+        personalUno.setApellido("Gonzalez");
+        personalUno.setEdad(28);
+        personalUno.setDepartamento("Administración");
+        personalUno.setPuesto("Secretaria");
+        personalUno.setFechaIngreso("01/01/2020");
+        personalUno.setDocumento("35827132");
+
+        personalDos.setNombre("Luis");
+        personalDos.setApellido("Martinez");
+        personalDos.setEdad(30);
+        personalDos.setDepartamento("Mantenimiento");
+        personalDos.setPuesto("Técnico");
+        personalDos.setFechaIngreso("15/03/2019");
+        personalDos.setDocumento("35683921");
+
+        
+
+        Universidad universidad = new Universidad("Unvime", "Garcia Lorca 901");
+
+        universidad.agregarMiembro(estudianteUno);
+        universidad.agregarMiembro(estudianteDos);
+        universidad.agregarMiembro(estudianteTres);
+        universidad.agregarMiembro(estudianteCuatro);
+        universidad.agregarMiembro(estudianteCinco);
+        universidad.agregarMiembro(estudianteSeis);
+        universidad.agregarMiembro(profesorUno);
+        universidad.agregarMiembro(profesorDos);
+        universidad.agregarMiembro(personalUno);
+        universidad.agregarMiembro(personalDos);
+
+        universidad.listarTodosLosMiembros();
+
+        universidad.buscarPorRol("Profesor");
+
+
+        
+
+        /*for (int i = 0; i < 6; i++) {
             System.out.println(
                     "Nombre:" + listaEstudiantes[i].getNombre() + " Promedio: " + listaEstudiantes[i].getPromedio());
             System.out.println("Materias: ");
@@ -139,15 +207,15 @@ public class App {
             System.out.println("Carrera: " + encontrado.getCarrera());
             System.out.println("Edad: " + encontrado.getEdad());
             System.out.println("Promedio: " + encontrado.getPromedio());
-            // lo encontré y lo muestro
+            
             for (int i = 0; i < encontrado.getMaterias().size(); i++) {
                 Materia eMateria = encontrado.getMaterias().get(i);
                 System.out.println(eMateria.getNombre());
             }
         } else {
             System.out.println("El estudiante no fue encontrado.");
-            // no lo encontré y le cuento al usuario
-        }
+        }*/
+        
     }
 
 }
